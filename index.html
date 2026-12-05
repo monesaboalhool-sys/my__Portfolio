@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tami — Information Technology Portfolio">
+  <title>Tami | IT Portfolio</title>
+
+</head>
+<style>
+  :root {
+  --bg: #080d18;
+  --surface: #101a2b;
+  --surface-2: #142238;
+  --text: #eef5ff;
+  --muted: #a9b8cc;
+  --blue: #38bdf8;
+  --blue-2: #168bd0;
+  --line: rgba(148, 177, 211, .17);
+  --shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 80% 5%, rgba(23, 117, 180, .16), transparent 27rem),
+    radial-gradient(circle at 5% 45%, rgba(28, 87, 145, .10), transparent 25rem),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(16px);
+  background: rgba(8,13,24,.82);
+  border-bottom: 1px solid var(--line);
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(8,13,24,.95);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.nav-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #06111d;
+  background: linear-gradient(135deg, #67d5ff, #168bd0);
+  font-weight: 900;
+}
+
+.brand span:last-child { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.nav-actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.lang-btn, .menu-btn {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.menu-btn { display: none; }
+
+.hero { padding: 92px 0 75px; }
+.hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 55px; align-items: center; }
+.eyebrow { color: var(--blue); font-size: .82rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.08; margin: 17px 0 18px; letter-spacing: -2px; }
+h1 span { color: var(--blue); }
+.hero-text { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 700; transition: .2s; }
+.btn-primary { color: #04111c; background: linear-gradient(135deg, #67d5ff, #269fe0); box-shadow: 0 9px 25px rgba(56,189,248,.18); }
+.btn-secondary { border: 1px solid var(--line); background: rgba(16,26,43,.72); }
+.btn:hover { transform: translateY(-3px); }
+
+.hero-card {
+  position: relative;
+  padding: 25px;
+  border: 1px solid rgba(56,189,248,.23);
+  border-radius: 25px;
+  background: linear-gradient(145deg, rgba(20,34,56,.96), rgba(10,18,32,.96));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hero-card:before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: rgba(56,189,248,.12);
+  filter: blur(50px);
+  right: -80px;
+  top: -90px;
+}
+
+.code-top { display: flex; gap: 7px; margin-bottom: 22px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #50647e; }
+.dot:first-child { background: #fb7185; }
+.dot:nth-child(2) { background: #fbbf24; }
+.dot:nth-child(3) { background: #4ade80; }
+.code-window { position: relative; color: #d7e8fa; font: .92rem/2 "Courier New", monospace; white-space: pre-wrap; }
+.code-blue { color: #67d5ff; }
+.code-green { color: #86efac; }
+.code-purple { color: #c4b5fd; }
+
+section { padding: 76px 0; }
+.section-head { margin-bottom: 34px; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 8px 0; }
+.section-head p { color: var(--muted); margin: 0; max-width: 650px; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel, .skill-card, .project-card, .service-card, .contact-box {
+  background: rgba(16,26,43,.82);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.panel h3 { margin-top: 0; }
+.panel p { color: var(--muted); margin-bottom: 0; }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.fact { padding: 17px; background: var(--surface-2); border-radius: 13px; }
+.fact strong { display: block; color: var(--blue); font-size: 1.08rem; }
+.fact span { color: var(--muted); font-size: .88rem; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.skill-card { padding: 21px; transition: .2s; }
+.skill-card:hover, .project-card:hover, .service-card:hover { transform: translateY(-5px); border-color: rgba(56,189,248,.45); }
+.skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(56,189,248,.12); color: var(--blue); font-weight: 900; margin-bottom: 14px; }
+.skill-card h3, .project-card h3, .service-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
+.skill-card p, .project-card p, .service-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+.projects-grid, .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+.project-card, .service-card { transition: .2s; }
+.project-visual { height: 130px; display: grid; place-items: center; border-radius: 13px; margin-bottom: 18px; background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(99,102,241,.13)); color: var(--blue); font-size: 2.3rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.tag { font-size: .75rem; padding: 4px 9px; border-radius: 30px; color: #a9e6ff; background: rgba(56,189,248,.10); }
+.service-icon { font-size: 1.65rem; margin-bottom: 12px; }
+
+.contact-box {
+  padding: 2.2rem;
+  text-align: center;
+}
+
+.contact-box h3 {
+  color: var(--blue);
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 0 auto 1.4rem;
+  max-width: 580px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  color: #090b10;
+  font-weight: 800;
+  padding: 0.78rem 1.8rem;
+  border-radius: 50px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+footer {
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: .88rem;
+}
+
+[dir="rtl"] body { font-family: Tahoma, Arial, sans-serif; }
+[dir="rtl"] h1 { letter-spacing: 0; }
+[dir="rtl"] .eyebrow { letter-spacing: 0; }
+[dir="rtl"] .code-window { direction: ltr; text-align: left; }
+
+@media (max-width: 850px) {
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 65px; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #0b1423;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: inline-block; }
+}
+
+@media (max-width: 560px) {
+  .container { width: min(100% - 28px, 1120px); }
+  .nav-inner { min-height: 68px; }
+  .nav-links { top: 68px; }
+  .hero { padding: 52px 0 45px; }
+  section { padding: 55px 0; }
+  .skills-grid, .projects-grid, .services-grid { grid-template-columns: 1fr; }
+  .hero-card { padding: 18px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  h1 { letter-spacing: -1px; }
+}
+</style>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Tami home">
+        <span class="brand-mark">&lt;/&gt;</span> TAMI<span>.DEV</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#about" data-en="About" data-ar="نبذة عني">About</a>
+        <a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
+        <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+        <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-en="Information Technology Portfolio" data-ar="معرض أعمال تقنية المعلومات">Information Technology Portfolio</div>
+          <h1 data-en-html="Hello, I'm <span>Tami</span><br>IT Graduate &amp; Developer" data-ar-html="مرحباً، أنا <span>تامي</span><br>خريجة تقنية معلومات ومهتمة بالبرمجة">Hello, I'm <span>Tami</span><br>IT Graduate &amp; Developer</h1>
+          <p class="hero-text" data-en="I’m passionate about programming, web development and creating useful digital experiences. I enjoy turning ideas into practical, user-friendly solutions." data-ar="مهتمة بالبرمجة وتطوير مواقع الويب وبناء تجارب رقمية مفيدة. أحب تحويل الأفكار إلى حلول عملية وسهلة الاستخدام.">I’m passionate about programming, web development and creating useful digital experiences. I enjoy turning ideas into practical, user-friendly solutions.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects" data-en="Explore My Work ↗" data-ar="استكشف أعمالي ↗">Explore My Work ↗</a>
+            <a class="btn btn-secondary" href="#contact" data-en="Contact Me" data-ar="تواصل معي">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Code illustration">
+          <div class="code-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="code-window"><span class="code-purple">const</span> developer = {<br>
+&nbsp; name: <span class="code-green">"Tami"</span>,<br>
+&nbsp; field: <span class="code-green">"Information Technology"</span>,<br>
+&nbsp; skills: [<span class="code-green">"C++"</span>, <span class="code-green">"Java"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-green">"HTML"</span>, <span class="code-green">"SQL"</span>],<br>
+&nbsp; passion: <span class="code-green">"Building useful things"</span><br>
+};<br><br>
+<span class="code-blue">developer</span>.<span class="code-purple">create</span>(); <span class="code-green">// Let's build!</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-en="A little about me" data-ar="تعرفوا عليّ">A little about me</div>
+          <h2 data-en="About Me" data-ar="نبذة عني">About Me</h2>
+          <p data-en="A technology enthusiast who believes that learning never stops." data-ar="شغوفة بعالم التقنية، وأؤمن أن التعلم والتطوير رحلة مستمرة.">A technology enthusiast who believes that learning never stops.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3 data-en="My journey" data-ar="رحلتي التعليمية">My journey</h3>
+            <p data-en="I graduated from a Higher Institute with a specialization in Information Technology. During my studies, I explored programming fundamentals, C++, Java and Object-Oriented Programming, databases, data structures and web development with HTML. I’m continuing to develop my skills through practice and projects." data-ar="أنا خريجة معهد عالٍ بتخصص تقنية المعلومات. خلال دراستي تعرّفت على أساسيات البرمجة ولغتي C++ وJava والبرمجة الشيئية، وقواعد البيانات، وتراكيب وهياكل البيانات، وتطوير الويب باستخدام HTML. وأسعى باستمرار إلى تطوير مهاراتي من خلال التطبيق والمشاريع.">I graduated from a Higher Institute with a specialization in Information Technology. During my studies, I explored programming fundamentals, C++, Java and Object-Oriented Programming, databases, data structures and web development with HTML. I’m continuing to develop my skills through practice and projects.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>IT</strong><span data-en="Specialization" data-ar="التخصص">Specialization</span></div>
+            <div class="fact"><strong>C++ / Java</strong><span data-en="Programming" data-ar="البرمجة">Programming</span></div>
+            <div class="fact"><strong>HTML / CSS</strong><span data-en="Web foundations" data-ar="أساسيات الويب">Web foundations</span></div>
+            <div class="fact"><strong>SQL</strong><span data-en="Databases" data-ar="قواعد البيانات">Databases</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-en="What I work with" data-ar="مجالاتي التقنية">What I work with</div>
+          <h2 data-en="Technical Skills" data-ar="المهارات التقنية">Technical Skills</h2>
+          <p data-en="Technologies and topics I have studied and practiced." data-ar="تقنيات ومجالات درستها وتدرّبت عليها.">Technologies and topics I have studied and practiced.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">C++</div><h3>C++</h3><p data-en="Programming fundamentals, variables, conditions, loops and functions." data-ar="أساسيات البرمجة والمتغيرات والشروط والحلقات والدوال.">Programming fundamentals, variables, conditions, loops and functions.</p></article>
+          <article class="skill-card"><div class="skill-icon">JAVA</div><h3>Java &amp; OOP</h3><p data-en="Classes, objects, methods and object-oriented concepts." data-ar="الفئات والكائنات والدوال ومفاهيم البرمجة الشيئية.">Classes, objects, methods and object-oriented concepts.</p></article>
+          <article class="skill-card"><div class="skill-icon">WEB</div><h3>HTML &amp; CSS</h3><p data-en="Building and styling responsive web page structures." data-ar="إنشاء صفحات الويب وتنسيقها لتناسب مختلف الشاشات.">Building and styling responsive web page structures.</p></article>
+          <article class="skill-card"><div class="skill-icon">SQL</div><h3 data-en="Databases" data-ar="قواعد البيانات">Databases</h3><p data-en="Understanding data, tables and basic SQL queries." data-ar="فهم البيانات والجداول والاستعلامات الأساسية بلغة SQL.">Understanding data, tables and basic SQL queries.</p></article>
+          <article class="skill-card"><div class="skill-icon">JS</div><h3>JavaScript</h3><p data-en="Adding interaction and behavior to web pages." data-ar="إضافة التفاعل والوظائف إلى صفحات الويب.">Adding interaction and behavior to web pages.</p></article>
+          <article class="skill-card"><div class="skill-icon">DS</div><h3 data-en="Data Structures" data-ar="هياكل البيانات">Data Structures</h3><p data-en="Learning how data is organized and processed." data-ar="التعرف على طرق تنظيم البيانات ومعالجتها.">Learning how data is organized and processed.</p></article>
+          <article class="skill-card"><div class="skill-icon">IT</div><h3 data-en="IT Fundamentals" data-ar="أساسيات تقنية المعلومات">IT Fundamentals</h3><p data-en="Core computer and information technology concepts." data-ar="المفاهيم الأساسية للحاسوب وتقنية المعلومات.">Core computer and information technology concepts.</p></article>
+          <article class="skill-card"><div class="skill-icon">UI</div><h3 data-en="Problem Solving" data-ar="حل المشكلات">Problem Solving</h3><p data-en="Breaking problems down into clear logical steps." data-ar="تقسيم المشكلات إلى خطوات منطقية واضحة.">Breaking problems down into clear logical steps.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-en="Selected work" data-ar="نماذج من الأعمال">Selected work</div>
+          <h2 data-en="My Projects" data-ar="مشاريعي">My Projects</h2>
+          <p data-en="A place to showcase projects as you complete them. Replace these sample cards with your real work." data-ar="مساحة لعرض مشاريعك كلما أنجزتِ مشروعاً جديداً. استبدلي هذه النماذج بأعمالك الحقيقية.">A place to showcase projects as you complete them. Replace these sample cards with your real work.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card"><div class="project-visual">⌘</div><h3 data-en="Programming Exercises" data-ar="تطبيقات برمجية">Programming Exercises</h3><p data-en="Small practice programs using C++ and Java to strengthen programming logic." data-ar="برامج تدريبية صغيرة باستخدام C++ وJava لتطوير التفكير البرمجي.">Small practice programs using C++ and Java to strengthen programming logic.</p><div class="tags"><span class="tag">C++</span><span class="tag">Java</span></div></article>
+          <article class="project-card"><div class="project-visual">▤</div><h3 data-en="Learning Website" data-ar="موقع تعليمي">Learning Website</h3><p data-en="A responsive website concept for presenting lessons and learning resources." data-ar="فكرة موقع متجاوب لعرض الدروس والمواد التعليمية.">A responsive website concept for presenting lessons and learning resources.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+          <article class="project-card"><div class="project-visual">▦</div><h3 data-en="Database Project" data-ar="مشروع قواعد بيانات">Database Project</h3><p data-en="A sample data-management project that can be expanded with tables and queries." data-ar="نموذج لمشروع إدارة بيانات يمكن تطويره باستخدام الجداول والاستعلامات.">A sample data-management project that can be expanded with tables and queries.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Database</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-en="How I can help" data-ar="ما الذي أقدمه">How I can help</div>
+          <h2 data-en="Services" data-ar="الخدمات">Services</h2>
+          <p data-en="Service areas to develop and offer based on your skills and experience." data-ar="مجالات خدمات يمكن تطويرها وتقديمها وفق مهاراتك وخبرتك.">Service areas to develop and offer based on your skills and experience.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">💻</div><h3 data-en="Web Page Development" data-ar="تطوير صفحات الويب">Web Page Development</h3><p data-en="Creating clean, responsive web pages using front-end technologies." data-ar="إنشاء صفحات ويب منظمة ومتجاوبة باستخدام تقنيات الواجهة الأمامية.">Creating clean, responsive web pages using front-end technologies.</p></article>
+          <article class="service-card"><div class="service-icon">🧩</div><h3 data-en="Programming Practice" data-ar="حلول وتطبيقات برمجية">Programming Practice</h3><p data-en="Building beginner-level programming exercises and logical solutions." data-ar="إعداد تطبيقات تدريبية وحلول برمجية للمستوى التأسيسي.">Building beginner-level programming exercises and logical solutions.</p></article>
+          <article class="service-card"><div class="service-icon">🗄️</div><h3 data-en="Database Basics" data-ar="أساسيات قواعد البيانات">Database Basics</h3><p data-en="Organizing simple data structures and writing introductory SQL queries." data-ar="تنظيم البيانات وكتابة استعلامات SQL الأساسية للمشاريع البسيطة.">Organizing simple data structures and writing introductory SQL queries.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h3 data-en="Academic Inquiries &amp; Coding Projects" data-ar="للتواصل الأكاديمي أو المشاريع البرمجية">Academic Inquiries &amp; Coding Projects</h3>
+          <p data-en="Feel free to reach out for collaboration, coursework, or beginner web and programming projects." data-ar="يسعدني تواصلك للتعاون أو المشاريع البرمجية والصفحات التعريفية.">Feel free to reach out for collaboration, coursework, or beginner web and programming projects.</p>
+          <a href="https://wa.me/218912936021" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" data-en="Chat on WhatsApp: 0912936021" data-ar="تواصل عبر واتساب: 0912936021">Chat on WhatsApp: 0912936021</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Tami.dev — <span data-en="Designed with passion for technology." data-ar="صُمم بشغف لعالم التقنية.">Designed with passion for technology.</span></div>
+  </footer>
+
+
+  <script>
+    const langBtn = document.getElementById('langBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.dataset[lang];
+      });
+      document.querySelectorAll('[data-en-html]').forEach(el => {
+        el.innerHTML = el.dataset[lang + 'Html'];
+      });
+      document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+        el.placeholder = el.dataset[lang + 'Placeholder'];
+      });
+      langBtn.textContent = lang === 'en' ? 'العربية' : 'English';
+    }
+
+    langBtn.addEventListener('click', () => setLanguage(currentLang === 'en' ? 'ar' : 'en'));
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.navbar');
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    setLanguage('en');
+  </script>
+</body>
+</html>
